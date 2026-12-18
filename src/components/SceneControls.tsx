@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SceneConfig } from '../types';
 import {
   DEFAULT_SCENE_CONFIG,
@@ -25,7 +25,15 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
   onClose
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [pastMobileHero, setPastMobileHero] = useState(false);
   const themeList = Object.values(THEME_PALETTES);
+
+  useEffect(() => {
+    const onScroll = () => setPastMobileHero(window.scrollY > 180);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -46,7 +54,14 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
   }, [isOpen, onClose]);
 
   return (
-    <div ref={containerRef} className="fixed bottom-20 right-5 z-50 flex flex-col items-end">
+    <div
+      ref={containerRef}
+      className={`fixed bottom-4 right-4 sm:bottom-20 sm:right-5 z-50 flex flex-col items-end transition-opacity duration-200 ${
+        pastMobileHero || isOpen
+          ? 'opacity-100 pointer-events-auto'
+          : 'opacity-0 pointer-events-none lg:opacity-100 lg:pointer-events-auto'
+      }`}
+    >
       {isOpen && (
         <div
           id="scene-controls-panel"

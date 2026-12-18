@@ -309,6 +309,7 @@ export const ClosingCta: React.FC = () => {
                 autoComplete="off"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
+                className="w-px h-px p-0 border-0"
               />
             </div>
 

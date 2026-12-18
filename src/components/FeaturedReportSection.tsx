@@ -29,7 +29,7 @@ export const FeaturedReportSection: React.FC = () => {
             href={FEATURED_REPORT.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0284C7] hover:bg-[#0EA5E9] text-white font-semibold text-sm sm:text-base glow-sky flash-sweep transition-colors whitespace-nowrap self-start lg:self-auto"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-full bg-[#0284C7] hover:bg-[#0EA5E9] text-white font-semibold text-sm sm:text-base glow-sky flash-sweep transition-colors whitespace-nowrap self-start lg:self-auto"
           >
             <FileText className="w-4 h-4" />
             <span>Open 28-Page PDF Report</span>

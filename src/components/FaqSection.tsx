@@ -187,10 +187,10 @@ export const FaqSection: React.FC = () => {
                   aria-expanded={expanded}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => toggleItem(item.id)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  className="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer"
                 >
                   <div className="space-y-1">
-                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#7DD3FC]/80">
+                    <span className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#7DD3FC]/85">
                       {item.category}
                     </span>
                     <h3 className="font-display font-semibold text-base sm:text-lg text-white leading-snug">
@@ -210,7 +210,7 @@ export const FaqSection: React.FC = () => {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm sm:text-base text-[#C2DDF2] leading-relaxed">
+                    <p className="px-4 sm:px-6 pb-5 text-sm sm:text-base text-[#C2DDF2] leading-relaxed">
                       {item.answer}
                     </p>
                   </div>

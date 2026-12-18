@@ -243,23 +243,23 @@ function getVesselPlacement(geometry: SceneConfig['geometry'], isNarrow: boolean
   switch (geometry) {
     case 'craneBarge':
       return isNarrow
-        ? { offsetX: 0.1, offsetY: 1.8, dist: 21.5, rotX: 0.34, rotY: -0.62, scale: 0.56 }
+        ? { offsetX: 0, offsetY: 1.05, dist: 23.0, rotX: 0.30, rotY: -0.68, scale: 0.48 }
         : { offsetX: 4.55, offsetY: -0.22, dist: 16.2, rotX: 0.34, rotY: -0.72, scale: 0.78 };
     case 'jackup':
       return isNarrow
-        ? { offsetX: 0, offsetY: 1.65, dist: 21.0, rotX: 0.28, rotY: -0.58, scale: 0.56 }
+        ? { offsetX: 0, offsetY: 0.85, dist: 23.2, rotX: 0.24, rotY: -0.58, scale: 0.48 }
         : { offsetX: 4.55, offsetY: 0.05, dist: 16.2, rotX: 0.25, rotY: -0.58, scale: 0.76 };
     case 'buoy':
       return isNarrow
-        ? { offsetX: 0, offsetY: 1.85, dist: 19.5, rotX: 0.5, rotY: -0.45, scale: 0.58 }
+        ? { offsetX: 0, offsetY: 1.15, dist: 20.0, rotX: 0.45, rotY: -0.45, scale: 0.58 }
         : { offsetX: 4.45, offsetY: 0.48, dist: 14.8, rotX: 0.52, rotY: -0.45, scale: 0.8 };
     case 'tug':
       return isNarrow
-        ? { offsetX: 0, offsetY: 1.75, dist: 19.0, rotX: 0.3, rotY: -0.6, scale: 0.62 }
+        ? { offsetX: 0, offsetY: 1.05, dist: 20.5, rotX: 0.28, rotY: -0.60, scale: 0.58 }
         : { offsetX: 4.5, offsetY: -0.1, dist: 14.8, rotX: 0.29, rotY: -0.64, scale: 0.82 };
     case 'dockGate':
       return isNarrow
-        ? { offsetX: 0, offsetY: 1.8, dist: 21.0, rotX: 0.26, rotY: -0.46, scale: 0.52 }
+        ? { offsetX: 0, offsetY: 1.05, dist: 22.4, rotX: 0.24, rotY: -0.48, scale: 0.46 }
         : { offsetX: 4.65, offsetY: 0.05, dist: 16.0, rotX: 0.26, rotY: -0.52, scale: 0.72 };
     default:
       return { offsetX: 3.1, offsetY: 0.15, dist: 15.8, rotX: 0.24, rotY: -0.62, scale: 0.92 };
@@ -344,6 +344,14 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
     const isSoftwareGl = detectSoftwareWebGL();
     const initialWidth = Math.max(container.clientWidth, 1);
     const initialHeight = Math.max(container.clientHeight, 1);
+    const initialPlace = getVesselPlacement(configRef.current.geometry, initialWidth < 900);
+    poseRef.current = {
+      rotX: initialPlace.rotX,
+      rotY: initialPlace.rotY,
+      dist: initialPlace.dist,
+      offsetX: initialPlace.offsetX,
+      offsetY: initialPlace.offsetY
+    };
 
     // 1. Scene & Camera
     const scene = new THREE.Scene();
@@ -674,6 +682,10 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
       const nowNarrow = w < 900;
       if (nowNarrow !== wasNarrow) {
         wasNarrow = nowNarrow;
+        const p = getVesselPlacement(configRef.current.geometry, nowNarrow);
+        poseRef.current.offsetX = p.offsetX;
+        poseRef.current.offsetY = p.offsetY;
+        poseRef.current.dist = p.dist;
         rebuildCore();
       }
     };
@@ -768,8 +780,8 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
       if (cfg.geometry === 'hull') {
         const target = getHullPresetPose(cfg.hullView, s);
         const goalOffsetX = isNarrow ? 0 : target.offsetX + 2.35;
-        const goalOffsetY = isNarrow ? 1.8 : target.offsetY;
-        const goalDist = isNarrow ? target.distance + 11.5 : target.distance + 2.6;
+        const goalOffsetY = isNarrow ? 1.05 : target.offsetY;
+        const goalDist = isNarrow ? target.distance + 12.6 : target.distance + 2.6;
 
         poseRef.current.rotX = dampValue(poseRef.current.rotX, target.rotX, lerpRate);
         poseRef.current.rotY = dampValue(poseRef.current.rotY, target.rotY, lerpRate);
@@ -808,8 +820,13 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
 
         const targetRotX = modeOverride.rotX ?? place.rotX;
         const targetRotY = modeOverride.rotY ?? place.rotY;
-        const targetDist = (modeOverride.dist ?? place.dist) - scrollZoom;
-        const targetOffsetY = modeOverride.offsetY ?? place.offsetY;
+        const baseTargetDist = isNarrow && modeOverride.dist !== undefined
+          ? Math.max(modeOverride.dist + 5.2, place.dist - 1.2)
+          : (modeOverride.dist ?? place.dist);
+        const targetDist = baseTargetDist - scrollZoom;
+        const targetOffsetY = isNarrow
+          ? (modeOverride.offsetY !== undefined ? modeOverride.offsetY + 0.85 : place.offsetY)
+          : (modeOverride.offsetY ?? place.offsetY);
 
         poseRef.current.rotX = dampValue(poseRef.current.rotX, targetRotX, lerpRate);
         poseRef.current.rotY = dampValue(poseRef.current.rotY, targetRotY, lerpRate);
