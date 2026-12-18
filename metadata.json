@@ -1,0 +1,8 @@
+{
+  "name": "DRS Marine",
+  "description": "High-end 3D WebGL and Awwwards-style digital agency platform with interactive Three.js scenes, GSAP animations, and glassmorphic UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

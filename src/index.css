@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+    color-scheme: dark;
+    background-color: #021124;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'Syne', sans-serif;
+  }
+
+  .font-hero-display {
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+/* Outlined Depth Typography (Deep Ocean High-Tech Theme) */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(125, 211, 252, 0.55);
+  color: transparent;
+}
+
+.text-outline-orange {
+  -webkit-text-stroke: 1.5px rgba(255, 122, 26, 0.88);
+  color: transparent;
+  transition: text-shadow 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+}
+
+.text-outline-orange:hover {
+  -webkit-text-stroke-color: #FF8A3D;
+  text-shadow: 0 0 26px rgba(255, 122, 26, 0.45);
+}
+
+.text-outline-sky {
+  -webkit-text-stroke: 1.5px rgba(56, 189, 248, 0.72);
+  color: transparent;
+}
+
+/* High-Tech Deep Ocean Frosted Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(8, 46, 82, 0.58) 0%,
+    rgba(4, 24, 48, 0.66) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  box-shadow:
+    0 20px 46px -20px rgba(0, 8, 20, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-heavy {
+  background: linear-gradient(
+    145deg,
+    rgba(6, 36, 66, 0.78) 0%,
+    rgba(2, 16, 34, 0.86) 100%
+  );
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow:
+    0 28px 64px -22px rgba(0, 6, 18, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 3D Perspective Card & Flash Specular Sheen */
+.tilt-stage {
+  perspective: 1100px;
+}
+
+.tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.tilt-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    0 24px 52px -18px rgba(14, 165, 233, 0.32),
+    0 0 0 1px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Diagonal 3D Flash Specular Sweep */
+.flash-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-sweep::after {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(56, 189, 248, 0.28) 50%,
+    rgba(255, 255, 255, 0.24) 52%,
+    transparent 62%
+  );
+  transform: translateX(-110%) rotate(8deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.flash-sweep:hover::after,
+.flash-sweep:focus-visible::after {
+  opacity: 1;
+  transform: translateX(110%) rotate(8deg);
+}
+
+/* Crisp subtle glow helpers */
+.glow-orange {
+  box-shadow: 0 14px 32px -8px rgba(249, 115, 22, 0.48);
+}
+
+.glow-sky {
+  box-shadow: 0 14px 32px -8px rgba(14, 165, 233, 0.45);
+}
+
+/* Infinite Kinetic Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Flash Hero & Panel Entrance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes flashPulse {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-flash-beam {
+  animation: flashPulse 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s 1 both;
+}
+
+/* Thin Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #021124;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.42);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 122, 26, 0.85);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-fadeIn,
+  .hero-flash-beam {
+    animation: none !important;
+  }
+  .tilt-card,
+  .flash-sweep::after {
+    transition: none !important;
+  }
+  .tilt-card:hover {
+    transform: none !important;
+  }
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 3px;
+}
+
+/* Hide Netlify Injected Drawer and Badge */
+[data-netlify-deploy-preview-drawer],
+[id^="netlify-feedback"],
+.netlify-drawer,
+#netlify-drawer,
+.netlify-badge,
+iframe[src*="netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
