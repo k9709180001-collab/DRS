@@ -24,6 +24,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
   useEffect(() => {
     if (!isOpen || activeIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight' && images.length > 1) {
@@ -34,7 +36,10 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       }
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [isOpen, activeIndex, images.length, onClose, onNavigate]);
 
   if (!isOpen || activeIndex === null) return null;

@@ -31,7 +31,10 @@ export const TeamSection: React.FC = () => {
                 <img
                   src={LEADER_PROFILE.image}
                   alt={`${LEADER_PROFILE.name}, ${LEADER_PROFILE.role}`}
+                  width={480}
+                  height={480}
                   loading="lazy"
+                  decoding="async"
                   className="w-full sm:w-[220px] aspect-square object-cover"
                 />
               </div>
@@ -69,9 +72,9 @@ export const TeamSection: React.FC = () => {
                 delivering to their expectations on time, every time.
               </p>
               <p>
-                Our primary goal is a high standard of quality, environment protection, and
-                occupational health and safety of our staff in all our business practices and
-                operations. We value our clients&apos; privacy and build long term relationships by
+                Our primary goal is a high standard of quality, environmental protection, and
+                the occupational health and safety of our staff in all our business practices and
+                operations. We value our clients&apos; privacy and build long-term relationships by
                 being a trustworthy partner as well as an efficient one.
               </p>
             </div>
@@ -92,7 +95,10 @@ export const TeamSection: React.FC = () => {
                     <img
                       src={client.src}
                       alt={client.name}
+                      width={270}
+                      height={160}
                       loading="lazy"
+                      decoding="async"
                       className="w-full aspect-[27/16] object-contain"
                     />
                   </TiltCard>
@@ -122,7 +128,7 @@ export const TeamSection: React.FC = () => {
             <p className="text-[#C8E2F6] text-base leading-relaxed">
               DRS offers a challenging and rewarding career to talented people with the
               determination to achieve in a fast-paced environment. Our variety of projects and work
-              with the major players in the industry give you room to keep growing, with a
+              with major players in the industry give you room to keep growing, with a
               competitive package and performance-based compensation.
             </p>
             <p className="text-[#7DD3FC] text-sm font-medium">Send your resume and job application to</p>

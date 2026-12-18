@@ -91,7 +91,10 @@ export const FeaturedReportSection: React.FC = () => {
                 <img
                   src={FEATURED_REPORT.previewImage}
                   alt="Structural finite element analysis of 4 m mooring buoy"
+                  width={900}
+                  height={600}
                   loading="lazy"
+                  decoding="async"
                   className="w-full max-h-[340px] object-contain p-2"
                 />
               </div>

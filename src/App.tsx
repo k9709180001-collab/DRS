@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { HullViewPreset, SceneConfig } from './types';
+import { HullViewPreset, SceneConfig, ServiceTab } from './types';
 import { DEFAULT_SCENE_CONFIG } from './utils/sceneMath';
 import { WebGLCanvas } from './components/WebGLCanvas';
 import { Navbar } from './components/Navbar';
@@ -22,6 +22,7 @@ export const App: React.FC = () => {
   const [sceneConfig, setSceneConfig] = useState<SceneConfig>(() => ({ ...DEFAULT_SCENE_CONFIG }));
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [isSceneControlsOpen, setIsSceneControlsOpen] = useState(false);
+  const [activeServiceId, setActiveServiceId] = useState<ServiceTab['id']>('design');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,16 +38,26 @@ export const App: React.FC = () => {
   const handleChangeGeometry = (geometry: SceneConfig['geometry']) => {
     setSceneConfig((prev) => ({
       ...prev,
-      geometry
+      geometry,
+      modelMode: geometry === 'hull' ? prev.hullView : 'overview'
     }));
   };
 
-  const handleChangeHullView = (hullView: HullViewPreset) => {
-    setSceneConfig((prev) => ({
-      ...prev,
-      geometry: 'hull',
-      hullView
-    }));
+  const handleChangeModelMode = (mode: string) => {
+    setSceneConfig((prev) => {
+      if (prev.geometry === 'hull') {
+        const nextHullView = mode as HullViewPreset;
+        return {
+          ...prev,
+          hullView: nextHullView,
+          modelMode: nextHullView
+        };
+      }
+      return {
+        ...prev,
+        modelMode: mode
+      };
+    });
   };
 
   return (
@@ -54,21 +65,28 @@ export const App: React.FC = () => {
       {/* Fullscreen Three.js 3D Marine Project Simulation Background */}
       <WebGLCanvas config={sceneConfig} />
 
-      <div className="relative z-10 flex flex-col min-h-screen">
-        <Navbar onOpenQuote={() => setIsQuoteOpen(true)} />
+      <div className="flex flex-col min-h-screen">
+        <Navbar
+          onOpenQuote={() => setIsQuoteOpen(true)}
+          onSelectService={setActiveServiceId}
+        />
 
-        <main className="flex-1">
+        <main className="relative z-10 flex-1">
           <HeroSection
             onOpenQuote={() => setIsQuoteOpen(true)}
             activeGeometry={sceneConfig.geometry}
             onChangeGeometry={handleChangeGeometry}
             hullView={sceneConfig.hullView}
-            onChangeHullView={handleChangeHullView}
+            modelMode={sceneConfig.modelMode}
+            onChangeModelMode={handleChangeModelMode}
           />
 
           <MarqueeSection />
           <MissionSection />
-          <ServicesSection />
+          <ServicesSection
+            activeServiceId={activeServiceId}
+            onChangeService={setActiveServiceId}
+          />
           <FeaturedReportSection />
           <ProcessSection />
           <PortfolioSection />
@@ -77,7 +95,7 @@ export const App: React.FC = () => {
           <ClosingCta />
         </main>
 
-        <Footer />
+        <Footer onSelectService={setActiveServiceId} />
       </div>
 
       <QuoteModal isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)} />

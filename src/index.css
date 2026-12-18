@@ -189,22 +189,95 @@
   animation: flashPulse 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s 1 both;
 }
 
-/* Thin Custom Scrollbar */
+/* Deep-Ocean Footer Current Flash Animations */
+@keyframes currentLineSweep {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.footer-caustic-line {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.1) 0%,
+    rgba(56, 189, 248, 0.15) 36%,
+    rgba(224, 242, 254, 0.92) 48%,
+    rgba(45, 212, 191, 0.72) 53%,
+    rgba(56, 189, 248, 0.15) 66%,
+    rgba(56, 189, 248, 0.1) 100%
+  );
+  background-size: 220% 100%;
+  animation: currentLineSweep 5.8s linear infinite;
+}
+
+@keyframes wordmarkCurrentFlash {
+  0%, 100% {
+    background-position: -140% 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  58% {
+    background-position: 240% 0;
+    opacity: 0.95;
+  }
+  68% {
+    background-position: 240% 0;
+    opacity: 0;
+  }
+}
+
+.drs-current-sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(56, 189, 248, 0.55) 45%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(45, 212, 191, 0.58) 55%,
+    transparent 66%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmarkCurrentFlash 6.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Clear, Easy-to-Grab Custom Scrollbar (Ocean Theme) */
+html {
+  scrollbar-width: auto;
+  scrollbar-color: #38bdf8 #021226;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 14px;
+  height: 14px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #021124;
+  background: #021226;
+  border-left: 1px solid rgba(125, 211, 252, 0.18);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.42);
-  border-radius: 4px;
+  background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 35%, #0284c7 100%);
+  border-radius: 999px;
+  border: 2px solid #021226;
+  min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 122, 26, 0.85);
+  background: linear-gradient(180deg, #ff9d52 0%, #f97316 100%);
+  border: 2px solid #021226;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #ea580c;
+  border: 2px solid #021226;
 }
 
 /* Respect Reduced Motion */
@@ -214,7 +287,9 @@
   }
   .animate-marquee,
   .animate-fadeIn,
-  .hero-flash-beam {
+  .hero-flash-beam,
+  .footer-caustic-line,
+  .drs-current-sheen {
     animation: none !important;
   }
   .tilt-card,

@@ -14,32 +14,32 @@ export const MissionSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 bg-gradient-to-b from-[#074470]/22 via-[#053054]/36 to-[#042646]/44 relative"
+      className="py-20 sm:py-28 bg-gradient-to-b from-[#053559]/58 via-[#042847]/68 to-[#031F3A]/72 relative"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Heading */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column — About DRS Heading */}
           <div className="lg:col-span-5 space-y-4">
             <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#7DD3FC]">
               About DRS
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.04] tracking-tight text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.04] tracking-tight text-white drop-shadow-[0_2px_16px_rgba(1,12,26,0.55)]">
               Naval architects{' '}
               <span className="block text-[#FF7A1A]">who have built and run ships.</span>
             </h2>
           </div>
 
-          {/* Prose + 4 Highlights */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-4 text-[#D6ECFC] text-base sm:text-lg leading-relaxed">
+          {/* Right Column — High-Contrast DRS Marine Consultancy Card + 4 Highlights */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="rounded-3xl bg-[#031D36]/86 backdrop-blur-2xl border border-[#38BDF8]/30 shadow-2xl shadow-[#010A16]/55 p-6 sm:p-8 space-y-4 text-[#F0F9FF] text-base sm:text-[17px] leading-relaxed">
               <p>
-                D R S Marine Consultancy is a ship design and consultancy company managed by naval
-                architects and marine industry professionals with decades of experience. We provide
-                state of the art, cost-effective shipbuilding consultancy, and our engineering
-                solutions help clients increase productivity, accelerate projects and gain a
-                competitive edge.
+                <strong className="text-white font-semibold">DRS Marine Consultancy</strong> is a
+                ship design and consultancy company managed by naval architects and marine industry
+                professionals with decades of experience. We provide state-of-the-art,
+                cost-effective shipbuilding consultancy, and our engineering solutions help clients
+                increase productivity, accelerate projects and gain a competitive edge.
               </p>
-              <p>
+              <p className="text-[#DCEEFF]">
                 Our services cover new ship construction, new building supervision, marine project
                 management, vessel management, manpower planning and supply, marine and offshore
                 surveys, inspections and audits, marine management systems, installations and

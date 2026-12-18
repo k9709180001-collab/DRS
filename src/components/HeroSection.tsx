@@ -1,29 +1,24 @@
 import React from 'react';
 import { ArrowUpRight, Compass, Layers } from 'lucide-react';
 import { GeometryType, HullViewPreset } from '../types';
-import { GEOMETRY_OPTIONS } from '../utils/sceneMath';
+import { GEOMETRY_OPTIONS, MODEL_CONTROLS } from '../utils/sceneMath';
 
 interface HeroSectionProps {
   onOpenQuote: () => void;
   activeGeometry: GeometryType;
   onChangeGeometry: (geometry: GeometryType) => void;
   hullView: HullViewPreset;
-  onChangeHullView: (view: HullViewPreset) => void;
+  modelMode: string;
+  onChangeModelMode: (mode: string) => void;
 }
-
-const HULL_VIEWS: readonly { id: HullViewPreset; label: string }[] = [
-  { id: 'free', label: '3D' },
-  { id: 'profile', label: 'Profile' },
-  { id: 'plan', label: 'Plan' },
-  { id: 'body', label: 'Body plan' }
-];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenQuote,
   activeGeometry,
   onChangeGeometry,
   hullView,
-  onChangeHullView
+  modelMode,
+  onChangeModelMode
 }) => {
   const activeMeta =
     GEOMETRY_OPTIONS.find((g) => g.type === activeGeometry) ?? GEOMETRY_OPTIONS[0];
@@ -121,38 +116,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 })}
               </div>
 
-              {/* Hull orthographic camera views when Ship Hull Lines is active */}
-              {activeGeometry === 'hull' && (
-                <div className="flex flex-wrap items-center gap-2 pt-1 animate-fadeIn">
-                  <span className="text-[11px] font-mono-tech uppercase tracking-wider text-[#BAE6FD]">
-                    Turn the hull:
-                  </span>
-                  <div
-                    role="group"
-                    aria-label="Ship hull camera view"
-                    className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#042B47]/60 border border-white/20 backdrop-blur-md"
-                  >
-                    {HULL_VIEWS.map((view) => {
-                      const active = hullView === view.id;
-                      return (
-                        <button
-                          key={view.id}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => onChangeHullView(view.id)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                            active
-                              ? 'bg-[#F97316] text-white shadow-sm'
-                              : 'text-white/90 hover:text-white hover:bg-white/12'
-                          }`}
-                        >
-                          {view.label}
-                        </button>
-                      );
-                    })}
+              {/* Contextual engineering controls bar for EVERY active 3D marine model */}
+              {(() => {
+                const controlSpec = MODEL_CONTROLS[activeGeometry];
+                const currentMode = activeGeometry === 'hull' ? hullView : modelMode;
+                return (
+                  <div className="flex flex-wrap items-center gap-2 pt-1 animate-fadeIn">
+                    <span className="text-[11px] font-mono-tech uppercase tracking-wider text-[#BAE6FD]">
+                      {controlSpec.label}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={controlSpec.ariaLabel}
+                      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#042B47]/60 border border-white/20 backdrop-blur-md"
+                    >
+                      {controlSpec.options.map((opt) => {
+                        const active = currentMode === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => onChangeModelMode(opt.id)}
+                            className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                              active
+                                ? 'bg-[#F97316] text-white shadow-sm'
+                                : 'text-white/90 hover:text-white hover:bg-white/12'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
             </div>
           </div>
 

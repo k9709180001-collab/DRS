@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, MessageCircle, Copy, Check } from 'lucide-react';
 import { COMPANY_INFO, SERVICE_OPTIONS } from '../data';
 import { buildProjectQuoteSummary } from '../utils/sceneMath';
@@ -14,6 +14,15 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
   const [service, setService] = useState(SERVICE_OPTIONS[0]);
   const [details, setDetails] = useState('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

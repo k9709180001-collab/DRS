@@ -19,14 +19,14 @@ export const ClosingCta: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
   const validate = (): string | null => {
-    if (!name.trim()) return 'Add your name first.';
+    if (!name.trim()) return 'Please enter your name.';
     if (!email.trim() && !phone.trim()) {
-      return 'Add your email or phone number so we can reply.';
+      return 'Please add your email address or phone number so we can reply.';
     }
     if (email.trim() && !isValidEmail(email)) {
-      return 'Check the email address. It should look like name@example.com.';
+      return 'Please check your email address (e.g. name@company.com).';
     }
-    if (!message.trim()) return 'Add your requirements first.';
+    if (!message.trim()) return 'Please describe your requirements.';
     return null;
   };
 
@@ -261,7 +261,7 @@ export const ClosingCta: React.FC = () => {
                 autoComplete="street-address"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="City, state"
+                placeholder="City, State"
                 className={inputClass}
               />
             </div>

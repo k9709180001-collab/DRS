@@ -9,11 +9,11 @@ import {
 } from './types';
 
 export const COMPANY_INFO = {
-  name: 'D R S Marine Consultancy',
+  name: 'DRS Marine Consultancy',
   shortName: 'DRS Marine Consultancy',
   slogan: 'It is not about ideas. It is about making ideas happen.',
-  logo: '/assets/aistudio/logo_8d360307.png',
-  heroRender: '/assets/aistudio/6_-_Copy_930544e9.png',
+  logo: '/assets/webp/logo_8d360307.webp',
+  heroRender: '/assets/webp/6_-_Copy_930544e9.webp',
   phoneDisplay: '+91 98675 96573',
   phoneHref: 'tel:+919867596573',
   whatsappHref:
@@ -48,7 +48,7 @@ export const HISTORY_MILESTONES: readonly HistoryMilestone[] = [
     period: '2012 to 2014',
     text: 'J D Associates is registered on the naval architects panel.'
   },
-  { period: '2017', text: 'The company is revamped as D R S Marine Consultancy.' }
+  { period: '2017', text: 'The company is revamped as DRS Marine Consultancy.' }
 ];
 
 export const SERVICE_TABS: readonly ServiceTab[] = [
@@ -67,7 +67,7 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
           'Supply, trading and transportation feasibility',
           'Preliminary calculations for class compliance',
           'Estimation of steel weight',
-          'Sea keeping and powering characteristics',
+          'Seakeeping and powering characteristics',
           'Propulsion package selection basis',
           'Speed specifications',
           'Quantity and capacity of machinery',
@@ -77,9 +77,9 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
       {
         title: 'Basic and initial design',
         items: [
-          'Hull form design and optimization',
+          'Hull form design and optimisation',
           'Detailed technical specifications',
-          'Finalized general arrangement',
+          'Finalised general arrangement',
           'Hydrostatics and stability calculations',
           'Main scantling computations',
           'Structural design',
@@ -108,7 +108,7 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
           'Stress analysis for static and dynamic loading',
           'Vibration analysis',
           'Fatigue analysis',
-          'Life extension studies'
+          'Life-extension studies'
         ]
       },
       {
@@ -127,23 +127,23 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
         items: [
           'Vessel conversion design',
           'Design modification',
-          'Vessel hull modeling'
+          'Vessel hull modelling'
         ]
       }
     ],
     shots: [
       {
-        src: '/assets/aistudio/1_50b0bd14.jpg',
+        src: '/assets/webp/1_50b0bd14.webp',
         alt: 'General arrangement drawing of a tug',
         caption: 'General arrangement drawing of a tug'
       },
       {
-        src: '/assets/aistudio/2_ccb2b352.jpg',
+        src: '/assets/webp/2_ccb2b352.webp',
         alt: 'Finite element analysis result of a structure',
         caption: 'Finite element analysis (FEM) stress plot'
       },
       {
-        src: '/assets/aistudio/3_fcbf1568.jpg',
+        src: '/assets/webp/3_fcbf1568.webp',
         alt: 'Stress analysis plot of a tubular member',
         caption: 'Stress analysis plot of a tubular member'
       }
@@ -157,7 +157,7 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
       'A team of marine engineers, naval architects, production engineers, electrical engineers and senior ship officers manages each new building project. They bring both shipbuilding and operational experience, so vessels suit commercial requirements and stay practical to operate. From concept to delivery and after, clients get disciplined, professional project management.',
     groups: [
       {
-        title: 'Pre contract',
+        title: 'Pre-contract',
         items: [
           'Technical specification review',
           'Equipment package review',
@@ -166,7 +166,7 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
         ]
       },
       {
-        title: 'Post contract',
+        title: 'Post-contract',
         items: [
           'Design and drawing appraisal',
           'Site supervision and reporting',
@@ -176,7 +176,7 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
     ],
     shots: [
       {
-        src: '/assets/aistudio/5_9109cce5.jpg',
+        src: '/assets/webp/5_9109cce5.webp',
         alt: 'Isometric drawing of a modular jack-up barge',
         caption: 'Isometric drawing of a modular jack-up barge'
       }
@@ -194,7 +194,7 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
         items: [
           'Scantling computations',
           'Steel renewal computations',
-          'Rule based calculations',
+          'Rule-based calculations',
           'Damage stability and probabilistic damage stability analysis',
           'Stability booklets to IMO, MARPOL or other statutory criteria',
           'Loading manual',
@@ -203,30 +203,30 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
           'Loadline calculations',
           'Deadweight survey and inclining experiments',
           'Statutory manuals',
-          'Customized manuals',
+          'Customised manuals',
           'Preparation of ship plans',
-          'Ship plans digitization'
+          'Ship plan digitisation'
         ]
       }
     ],
     shots: [
       {
-        src: '/assets/aistudio/7_0503318b.jpg',
+        src: '/assets/webp/7_0503318b.webp',
         alt: '3D stability model of a hull',
         caption: '3D stability model of a hull'
       },
       {
-        src: '/assets/aistudio/8_489d4850.jpg',
+        src: '/assets/webp/8_489d4850.webp',
         alt: 'Compartment model of a vessel',
         caption: 'Compartment model of a vessel'
       },
       {
-        src: '/assets/aistudio/9_413b4f79.jpg',
+        src: '/assets/webp/9_413b4f79.webp',
         alt: 'GZ righting lever curve',
         caption: 'GZ righting lever curve'
       },
       {
-        src: '/assets/aistudio/10_8d5d8d57.jpg',
+        src: '/assets/webp/10_8d5d8d57.webp',
         alt: 'Ship plan drawing',
         caption: 'Ship tank plan drawing'
       }
@@ -243,19 +243,19 @@ export const SERVICE_TABS: readonly ServiceTab[] = [
         twoColumn: true,
         items: [
           'Vessel pre-purchase inspections',
-          'Vessel life extension studies',
+          'Vessel life-extension studies',
           'Vessel upgradation studies',
           'Dry dock and repair superintending assistance',
           'Shipboard surveys and inspections',
           'Vessel condition assessment',
-          'Shore based surveys and inspections',
+          'Shore-based surveys and inspections',
           'Logistics management'
         ]
       }
     ],
     shots: [
       {
-        src: '/assets/aistudio/11_c35c1e45.jpg',
+        src: '/assets/webp/11_c35c1e45.webp',
         alt: 'Harbour tug alongside a container terminal',
         caption: 'Harbour tug alongside a container terminal'
       }
@@ -299,124 +299,123 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
 export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'fiber-boat',
-    title: 'Fiber Boat',
+    title: 'Fibre Boat',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/1_bf0c5670.jpg',
-    description: 'Completed naval architecture design and technical documentation for a fibre vessel.'
+    label: '',
+    image: '/assets/webp/1_bf0c5670.webp',
+    description: 'Hull form lines, stability calculations, and technical registration documentation.'
   },
   {
     id: 'flat-top-barge',
     title: 'Flat Top Barge',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/2_7dfaedcf.jpg',
-    description: 'Basic and structural engineering delivery for a flat top deck cargo barge.'
+    label: '',
+    image: '/assets/webp/2_7dfaedcf.webp',
+    description: 'Basic design, scantlings, and structural steel engineering package.'
   },
   {
     id: 'hopper-barge-done',
     title: 'Hopper Barge',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/3_64a30345.jpg',
-    description: 'Dredging hopper barge hull design, stability, and statutory drawings.'
+    label: '',
+    image: '/assets/webp/3_64a30345.webp',
+    description: 'Hull design, stability booklet, and statutory approval drawings.'
   },
   {
     id: 'tarakshya',
     title: 'Tarakshya',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/4_9a181c20.jpg',
-    description: 'Vessel engineering and documentation completed for Tarakshya.'
+    label: '',
+    image: '/assets/webp/4_9a181c20.webp',
+    description: 'Engineering drawings and class compliance documentation.'
   },
   {
     id: 'tug-2',
     title: 'Tug 2',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/5_821c9518.jpg',
-    description: 'General arrangement, hull structure, and naval architecture for Tug 2.'
+    label: '',
+    image: '/assets/webp/5_821c9518.webp',
+    description: 'General arrangement, hull structure, and powering verification.'
   },
   {
     id: 'dock-gates',
     title: 'Dock Gates',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/6_60702eb2.jpg',
-    description: 'Structural steel design and hydrostatic verification for dock gates.'
+    label: '',
+    image: '/assets/webp/6_60702eb2.webp',
+    description: 'Structural steel design and hydrostatic pressure verification.'
   },
   {
     id: 'yamuna-1',
     title: 'Yamuna 1',
     group: 'done',
-    label: 'Completed',
-    image: '/assets/aistudio/7_961396a4.jpg',
-    description: 'Inland vessel design and statutory compliance package for Yamuna 1.'
+    label: '',
+    image: '/assets/webp/7_961396a4.webp',
+    description: 'Inland vessel technical drawings and statutory compliance package.'
   },
   {
     id: 'modular-jackup-barge',
-    title: 'Modular Jackup Barge',
+    title: 'Modular Jack-Up Barge',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/8_a76e7c8a.jpg',
-    description: 'Modular pontoon and leg-well engineering for jack-up barge operations.'
+    label: '',
+    image: '/assets/webp/8_a76e7c8a.webp',
+    description: 'Modular pontoon layout and leg-well structural engineering.'
   },
   {
     id: 'crane-barge',
     title: 'Crane Barge',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/9_223421f4.jpg',
-    description: 'Heavy-lift deck crane barge layout, stability, and under-deck reinforcement.'
+    label: '',
+    image: '/assets/webp/9_223421f4.webp',
+    description: 'Heavy-lift deck layout, stability check, and under-deck reinforcement.'
   },
   {
     id: '15m-fibre-boat',
     title: '15 m Fibre Boat',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/10_f031e4be.jpg',
-    description: '15 m composite fibre boat hull form and stability booklet preparation.'
+    label: '',
+    image: '/assets/webp/10_f031e4be.webp',
+    description: 'Composite hull form lines and stability booklet preparation.'
   },
   {
     id: 'locking-pin-analysis',
     title: 'Locking Pin Analysis',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/11_df50eba6.jpg',
-    description: 'Finite element stress and shear verification of jacking locking pin assemblies.'
+    label: '',
+    image: '/assets/webp/11_df50eba6.webp',
+    description: 'Finite element stress and shear verification of jacking pin assemblies.'
   },
   {
     id: 'elevated-analysis',
     title: 'Elevated Analysis',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/12_1376a02f.jpg',
-    description: 'Global elevated condition structural FEA for jack-up platform loading.'
+    label: '',
+    image: '/assets/webp/12_1376a02f.webp',
+    description: 'Global elevated structural FEA under environmental platform loads.'
   },
   {
     id: 'hopper-barge-other',
     title: 'Hopper Barge',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/13_7a41a9d6.jpg',
-    description: 'Additional hopper barge structural arrangement and hydrodynamic study.'
+    label: '',
+    image: '/assets/webp/13_7a41a9d6.webp',
+    description: 'Structural arrangement optimisation and hydrodynamic assessment.'
   },
   {
     id: 'mooring-buoy-4m',
     title: 'Structural Analysis of 4 m Mooring Buoy',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/17_acdef2da.jpg',
-    description:
-      'FEA report DRS-26-10-09 for 4 m diameter mooring buoy (ALHW - Kavaratti / MSz Offshore).'
+    label: '',
+    image: '/assets/webp/17_acdef2da.webp',
+    description: 'FEA structural verification — report DRS-26-10-09 (ALHW / MSz Offshore).'
   },
   {
     id: 'mooring-analysis-150m',
     title: 'Mooring Analysis of 150 m Vessel with Buoy',
     group: 'other',
-    label: 'Other project',
-    image: '/assets/aistudio/18_6059dcdb.jpg',
-    description: 'Dynamic mooring line tension analysis of a 150 m vessel moored to a buoy.'
+    label: '',
+    image: '/assets/webp/18_6059dcdb.webp',
+    description: 'Dynamic mooring line tension and station-keeping simulation.'
   }
 ];
 
@@ -427,8 +426,8 @@ export const FEATURED_REPORT = {
   client: 'ALHW - Kavaratti / MSz Offshore',
   drawingRef: 'MSZ-26-10-02 (6 sheets · IS 2062 Grade A)',
   pdfUrl: COMPANY_INFO.reportPdfUrl,
-  previewImage: '/assets/aistudio/17_acdef2da.jpg',
-  renderImage: '/assets/aistudio/6_-_Copy_930544e9.png',
+  previewImage: '/assets/webp/17_acdef2da.webp',
+  renderImage: '/assets/webp/6_-_Copy_930544e9.webp',
   metrics: [
     {
       label: 'Max Mooring Stress',
@@ -464,74 +463,130 @@ export const FEATURED_REPORT = {
 export const LEADER_PROFILE = {
   name: 'Mr. Ranjeet Kumar',
   role: 'Naval Architect',
-  image: '/assets/aistudio/ranjeet-kumar_4a2889a5.jpg',
-  bio: 'M.Tech in Naval Architecture from IIT Kharagpur, with 11 years in project development, design and construction of offshore structures. He started at Bharati Shipyard on container vessels, bulk carriers, jack-up rigs, defence vessels and tugs, headed design and quality control at SHM Shipcare, and managed the FSRU LNG terminal project at H-Energy (Hiranandani Group). He has published a paper on super-cavitating propeller design and applied for a patent on a floating barge based solar energy project.'
+  image: '/assets/webp/ranjeet-kumar_4a2889a5.webp',
+  bio: 'M.Tech in Naval Architecture from IIT Kharagpur, with 18 years in project development, design and construction of offshore structures. He started at Bharati Shipyard on container vessels, bulk carriers, jack-up rigs, defence vessels and tugs, headed design and quality control at SHM Shipcare, and managed the FSRU LNG terminal project at H-Energy (Hiranandani Group). He has published a paper on super-cavitating propeller design and applied for a patent on a floating barge-based solar energy project.'
 } as const;
 
 export const CLIENT_LOGOS: readonly ClientLogo[] = [
-  { name: 'Punj Lloyd', src: '/assets/aistudio/1_ad0f2a2c.png' },
-  { name: 'Comacoe', src: '/assets/aistudio/2_d61d707f.png' },
-  { name: 'Bharati Shipyard Limited', src: '/assets/aistudio/3_9f289ac9.png' },
-  { name: 'Rock & Reef Dredging', src: '/assets/aistudio/4_3bcaa6cb.png' },
-  { name: 'Fugro', src: '/assets/aistudio/5_40220d0e.png' },
-  { name: 'Gujarat Maritime Board', src: '/assets/aistudio/6_89504e17.png' },
-  { name: 'Manavi Tech Marine International', src: '/assets/aistudio/7_9aec0b78.png' },
-  { name: 'Modest Infrastructure', src: '/assets/aistudio/8_88fd426f.png' },
-  { name: 'PCF', src: '/assets/aistudio/9_8edab7c0.png' },
-  { name: 'RINA Services', src: '/assets/aistudio/10_4919b64c.png' },
-  { name: 'Vijay Mistry Construction', src: '/assets/aistudio/11_e889b182.png' }
+  { name: 'Punj Lloyd', src: '/assets/webp/1_ad0f2a2c.webp' },
+  { name: 'Comacoe', src: '/assets/webp/2_d61d707f.webp' },
+  { name: 'Bharati Shipyard Limited', src: '/assets/webp/3_9f289ac9.webp' },
+  { name: 'Rock & Reef Dredging', src: '/assets/webp/4_3bcaa6cb.webp' },
+  { name: 'Fugro', src: '/assets/webp/5_40220d0e.webp' },
+  { name: 'Gujarat Maritime Board', src: '/assets/webp/6_89504e17.webp' },
+  { name: 'Manavi Tech Marine International', src: '/assets/webp/7_9aec0b78.webp' },
+  { name: 'Modest Infrastructure', src: '/assets/webp/8_88fd426f.webp' },
+  { name: 'PCF', src: '/assets/webp/9_8edab7c0.webp' },
+  { name: 'RINA Services', src: '/assets/webp/10_4919b64c.webp' },
+  { name: 'Vijay Mistry Construction', src: '/assets/webp/11_e889b182.webp' }
 ];
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: 'what-we-do',
-    question: 'What does DRS Marine Consultancy do?',
+    category: 'Marine Services',
+    question: 'What marine services does DRS Marine Consultancy provide?',
     answer:
-      'We are a ship design and marine consultancy company. Our services include design and engineering of vessels, naval architecture calculations, new building project supervision, marine and offshore surveys, inspections and audits, vessel condition assessment and marine project management.'
+      'DRS Marine Consultancy is a full-service marine consultancy and ship design company based in Mumbai, India. Our core marine services include conceptual, basic and detailed ship design, naval architecture calculations, stability booklets, Finite Element Analysis (FEA), offshore mooring analysis, new building project supervision, marine surveys, pre-purchase inspections, dry dock superintending, vessel condition assessment and Maharashtra Maritime Board (MMB) vessel registration drawings.'
+  },
+  {
+    id: 'why-choose-drs',
+    category: 'Company & Contact',
+    question: 'Why choose DRS Marine Consultancy for marine consultancy in Mumbai and India?',
+    answer:
+      'DRS Marine Consultancy has been active in ship design and naval architecture since 2010 and is led by naval architect Mr. Ranjeet Kumar (M.Tech, IIT Kharagpur) alongside engineers from leading Indian shipyards. With around 150 vessels registered under the Maharashtra Maritime Board and experience across offshore structures, tugs, barges and marine surveys, we deliver practical, class-compliant engineering for ship owners, shipyards and dredging contractors across India and internationally.'
   },
   {
     id: 'mmb-registration',
-    question: 'Can you prepare drawings for vessel registration under the Maharashtra Maritime Board?',
+    category: 'Registration & Surveys',
+    question: 'Can you prepare drawings for Maharashtra Maritime Board (MMB) vessel registration?',
     answer:
-      'Yes. Inland vessels plying in the jurisdiction of the Maharashtra Maritime Board must be registered through the Regional Port Officer. We specialise in the technical drawings and documents this registration requires, and our experience includes around 150 vessels registered under the Board.'
+      'Yes. Inland vessels operating under the jurisdiction of the Maharashtra Maritime Board must be registered through the Regional Port Officer with approved technical documentation. DRS Marine Consultancy specialises in preparing general arrangement drawings, lines plans, tank plans, safety plans, stability calculations and statutory documentation for MMB vessel registration, with around 150 vessels already registered through our work. We also support clients working with authorities such as the Gujarat Maritime Board.'
   },
   {
     id: 'vessel-types',
-    question: 'Which types of vessels have you worked on?',
+    category: 'Design & FEA',
+    question: 'Which types of vessels and marine structures does DRS Marine Consultancy design?',
     answer:
-      'Our projects include fibre boats, flat top barges, hopper barges, crane barges, modular jack-up barges, tugs and dock gates, along with structural analysis of a 4 m diameter steel mooring buoy, mooring analysis of a 150 m vessel moored to a buoy, locking pin analysis and elevated analysis.'
+      'We design and engineer flat top barges, hopper barges, heavy-lift crane barges, modular jack-up barges, harbour tugs, fibre boats (including 15 m composite boats), inland vessels, dock gates and steel mooring buoys. Our team also brings shipyard and offshore experience across container vessels, bulk carriers, defence vessels, jack-up rigs and FPSO / FSRU offshore projects.'
   },
   {
-    id: 'calculations',
-    question: 'Which naval architecture calculations and documents do you provide?',
+    id: 'ship-design-stages',
+    category: 'Design & FEA',
+    question: 'Do you handle conceptual, basic and detailed production ship design?',
     answer:
-      'Scantling and steel renewal computations, rule based calculations, damage stability and probabilistic damage stability analysis, stability booklets, loading manuals, sea fastening calculations, tonnage, freeboard and loadline calculations, deadweight surveys and inclining experiments, statutory and customized manuals, and preparation and digitization of ship plans.'
+      'Yes. In conceptual design we prepare principal particulars, general arrangement, outline specifications, steel weight estimates, powering and propulsion selection. In basic design we deliver hull form optimisation, hydrostatics, stability, scantlings, structural design, machinery and electrical schematics. In production and detailed design we supply build strategies, assembly sequences, complex hull surface models, pin jig drawings, plate and stiffener parts, weld schedules, nesting files and statutory safety plans.'
+  },
+  {
+    id: 'naval-calculations',
+    category: 'Marine Services',
+    question: 'Which naval architecture calculations, stability booklets and manuals do you prepare?',
+    answer:
+      'Our naval architecture services cover scantling and steel renewal computations, rule-based calculations, damage stability and probabilistic damage stability analysis, IMO- and MARPOL-compliant stability booklets, loading manuals, sea fastening calculations, tonnage, freeboard and loadline calculations, deadweight surveys, inclining experiments, statutory and customised manuals, ship plan preparation and digitisation of existing ship plans.'
+  },
+  {
+    id: 'fea-mooring-analysis',
+    category: 'Design & FEA',
+    question: 'Do you provide Finite Element Analysis (FEA), structural analysis and mooring analysis?',
+    answer:
+      'Yes. We perform global finite element analysis (FEM), longitudinal strength analysis, static and dynamic stress verification, vibration analysis, fatigue analysis, life-extension studies, locking pin shear checks and elevated jack-up structural analysis. Our offshore engineering scope includes FPSO basic design, green water analysis, spread mooring analysis, tandem offloading analysis, dynamic positioning (DP) capability studies and mooring buoy structural analysis such as our 4 m steel mooring buoy report (DRS-26-10-09) and 150 m vessel mooring simulation.'
   },
   {
     id: 'newbuild-supervision',
-    question: 'Do you supervise new building projects at shipyards?',
+    category: 'Marine Services',
+    question: 'Do you supervise new building projects at shipyards from contract to sea trials?',
     answer:
-      'Yes. Before the contract we review technical specifications, equipment packages and the shipbuilding contract, and help evaluate and select the shipyard. After the contract we appraise designs and drawings, supervise on site with regular reporting, and assist with commissioning, dock trials and sea trials.'
+      'Yes. Before contract signing, our marine engineers, naval architects, electrical and production engineers review technical specifications, equipment packages and shipbuilding contracts, and assist with shipyard evaluation and selection. After contract signing, we carry out design and drawing appraisal, on-site shipyard supervision with regular progress reporting, commissioning support, dock trials and sea trials assistance.'
   },
   {
-    id: 'surveys',
-    question: 'Do you carry out vessel surveys and pre-purchase inspections?',
+    id: 'surveys-inspections',
+    category: 'Registration & Surveys',
+    question: 'Do you carry out marine surveys, pre-purchase inspections and dry dock supervision?',
     answer:
-      'Yes. We carry out vessel pre-purchase inspections, shipboard and shore based surveys and inspections, vessel condition assessments, life extension and upgradation studies, and provide dry dock and repair superintending assistance.'
+      'Yes. Our marine and engineering services include vessel pre-purchase inspections, shipboard and shore-based surveys and inspections, vessel condition assessments, vessel upgradation and life-extension studies, dry dock and repair superintending assistance and marine logistics management to reduce downtime for both ship and shore staff.'
+  },
+  {
+    id: 'vessel-conversion',
+    category: 'Design & FEA',
+    question: 'Can you help with vessel conversion, modification and 3D hull modelling?',
+    answer:
+      'Yes. DRS Marine Consultancy supports existing vessel conversion design, deck and structural modifications, crane or equipment installation reinforcement, steel renewal checks and complete 3D vessel hull modelling so owners can upgrade vessels safely while maintaining statutory and class compliance.'
+  },
+  {
+    id: 'class-compliance',
+    category: 'Registration & Surveys',
+    question: 'Do your designs comply with classification society rules, IMO and MARPOL criteria?',
+    answer:
+      'Yes. All ship design drawings, stability booklets, scantling calculations, structural FEA reports and safety plans are prepared in accordance with applicable classification society rules and international and Indian statutory frameworks including IMO, MARPOL, IS 2062 steel standards, Maharashtra Maritime Board and port authority requirements.'
+  },
+  {
+    id: 'service-areas',
+    category: 'Company & Contact',
+    question: 'Which cities and regions does DRS Marine Consultancy serve?',
+    answer:
+      'From our office in Mumbai, Maharashtra and registered office in Bokaro, Jharkhand, we serve ship owners, shipyards, ports and offshore operators across Mumbai, Navi Mumbai, Thane, Alibaug, Goa, Gujarat, India’s east and west coasts, inland waterways and international marine projects.'
+  },
+  {
+    id: 'company-history',
+    category: 'Company & Contact',
+    question: 'How is DRS Marine Consultancy connected to J D Associates?',
+    answer:
+      'The company began operations in 2010 as J D Associates and was registered on the naval architects panel between 2012 and 2014. In 2017 the firm was revamped and expanded as DRS Marine Consultancy, continuing the same engineering legacy with broader ship design, offshore analysis and marine project management capabilities.'
   },
   {
     id: 'contact',
-    question: 'How can I contact DRS Marine Consultancy?',
+    category: 'Company & Contact',
+    question: 'How can I request a quote or contact DRS Marine Consultancy in Mumbai?',
     answer:
-      'Call or WhatsApp +91 98675 96573, or email drsmarineconsultancy@gmail.com. Our Mumbai office is at 601, A-Wing, Orchid Tower, Simla Park, Kausa, Mumbai 400612.'
+      'You can call or WhatsApp +91 98675 96573, email drsmarineconsultancy@gmail.com, or use the Get a Quote form on this website for ship design, naval architecture, stability booklets, FEA analysis, marine surveys or MMB registration. Our Mumbai office is located at 601, A-Wing, Orchid Tower, Simla Park, Kausa, Mumbai 400612, Maharashtra, India.'
   }
 ];
 
 export const SERVICE_OPTIONS: readonly string[] = [
   'Design & Engineering',
   'New Building Projects',
-  'Naval Architect Services',
-  'Marine & Engineering Services',
+  'Naval Architecture',
+  'Marine & Engineering',
   'Maharashtra Maritime Board registration',
   'Something else'
 ];

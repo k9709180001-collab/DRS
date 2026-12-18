@@ -3,10 +3,25 @@ import { Check, ZoomIn } from 'lucide-react';
 import { SERVICE_TABS } from '../data';
 import { LightboxImage, LightboxModal } from './LightboxModal';
 import { TiltCard } from './TiltCard';
+import { ServiceTab } from '../types';
 
-export const ServicesSection: React.FC = () => {
-  const [activeId, setActiveId] = useState(SERVICE_TABS[0].id);
+interface ServicesSectionProps {
+  activeServiceId?: ServiceTab['id'];
+  onChangeService?: (id: ServiceTab['id']) => void;
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  activeServiceId,
+  onChangeService
+}) => {
+  const [internalId, setInternalId] = useState<ServiceTab['id']>(SERVICE_TABS[0].id);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  const activeId = activeServiceId ?? internalId;
+  const setActiveId = (id: ServiceTab['id']) => {
+    setInternalId(id);
+    onChangeService?.(id);
+  };
 
   const activeTab = SERVICE_TABS.find((t) => t.id === activeId) ?? SERVICE_TABS[0];
 
@@ -151,7 +166,10 @@ export const ServicesSection: React.FC = () => {
                       <img
                         src={shot.src}
                         alt={shot.alt}
+                        width={600}
+                        height={400}
                         loading="lazy"
+                        decoding="async"
                         className="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-[#02172B]/85 text-white inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

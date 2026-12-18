@@ -13,6 +13,7 @@ export interface SceneConfig {
   mouseParallax: boolean;
   bloomEffect: boolean;
   hullView: HullViewPreset;
+  modelMode: string;
 }
 
 export interface ServiceGroup {
@@ -63,6 +64,7 @@ export interface ClientLogo {
 
 export interface FaqItem {
   id: string;
+  category: 'Marine Services' | 'Design & FEA' | 'Registration & Surveys' | 'Company & Contact';
   question: string;
   answer: string;
 }

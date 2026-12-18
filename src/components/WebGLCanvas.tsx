@@ -266,6 +266,49 @@ function getVesselPlacement(geometry: SceneConfig['geometry'], isNarrow: boolean
   }
 }
 
+interface ModePoseOverride {
+  rotX?: number;
+  rotY?: number;
+  dist?: number;
+  offsetY?: number;
+  freezeSway?: boolean;
+}
+
+function getModePoseOverrides(
+  geometry: SceneConfig['geometry'],
+  mode: string
+): ModePoseOverride {
+  switch (geometry) {
+    case 'craneBarge':
+      if (mode === 'slew') return { rotX: 0.28, rotY: -1.15, dist: 15.0 };
+      if (mode === 'hoist') return { rotX: 0.18, rotY: -0.58, dist: 14.5 };
+      if (mode === 'plan') return { rotX: 1.46, rotY: 0, dist: 16.5, freezeSway: true };
+      return {};
+    case 'jackup':
+      if (mode === 'elevated') return { rotX: 0.18, rotY: -0.52, dist: 15.8 };
+      if (mode === 'floating') return { rotX: 0.34, rotY: -0.68, dist: 15.6 };
+      if (mode === 'spudcans') return { rotX: -0.04, rotY: -0.45, dist: 14.2, offsetY: 0.72, freezeSway: true };
+      return {};
+    case 'buoy':
+      if (mode === 'topFea') return { rotX: 1.38, rotY: -0.2, dist: 12.6, freezeSway: true };
+      if (mode === 'calm') return { rotX: 0.38, rotY: -0.48, dist: 14.2 };
+      if (mode === 'storm') return { rotX: 0.42, rotY: -0.35, dist: 15.4 };
+      return {};
+    case 'tug':
+      if (mode === 'profile') return { rotX: 0.05, rotY: 0, dist: 13.8, freezeSway: true };
+      if (mode === 'ahead') return { rotX: 0.24, rotY: -0.92, dist: 14.0 };
+      if (mode === 'plan') return { rotX: 1.48, rotY: 0, dist: 15.0, freezeSway: true };
+      return {};
+    case 'dockGate':
+      if (mode === 'closed') return { rotX: 0.22, rotY: -0.35, dist: 15.6 };
+      if (mode === 'open') return { rotX: 0.36, rotY: -0.62, dist: 15.4 };
+      if (mode === 'elevation') return { rotX: 0.04, rotY: 0, dist: 15.0, freezeSway: true };
+      return {};
+    default:
+      return {};
+  }
+}
+
 export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const configRef = useRef<SceneConfig>(config);
@@ -754,64 +797,132 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
         }
       } else {
         const place = getVesselPlacement(cfg.geometry, isNarrow);
+        const modeOverride = getModePoseOverrides(cfg.geometry, cfg.modelMode);
         // Subtle zoom-in and slow turntable drift as visitor scrolls down
-        const scrollSpin = s * 1.6;
+        const scrollSpin = modeOverride.freezeSway ? s * 0.25 : s * 1.6;
         const scrollZoom = s * 2.2;
-        const sway = prefersReducedMotion ? 0 : Math.sin(elapsedTime * 0.28 * rotSpeed) * 0.28;
+        const sway =
+          prefersReducedMotion || modeOverride.freezeSway
+            ? 0
+            : Math.sin(elapsedTime * 0.28 * rotSpeed) * 0.24;
 
-        poseRef.current.rotX = dampValue(poseRef.current.rotX, place.rotX, lerpRate);
-        poseRef.current.rotY = dampValue(poseRef.current.rotY, place.rotY, lerpRate);
-        poseRef.current.dist = dampValue(poseRef.current.dist, place.dist - scrollZoom, lerpRate);
+        const targetRotX = modeOverride.rotX ?? place.rotX;
+        const targetRotY = modeOverride.rotY ?? place.rotY;
+        const targetDist = (modeOverride.dist ?? place.dist) - scrollZoom;
+        const targetOffsetY = modeOverride.offsetY ?? place.offsetY;
+
+        poseRef.current.rotX = dampValue(poseRef.current.rotX, targetRotX, lerpRate);
+        poseRef.current.rotY = dampValue(poseRef.current.rotY, targetRotY, lerpRate);
+        poseRef.current.dist = dampValue(poseRef.current.dist, targetDist, lerpRate);
         poseRef.current.offsetX = dampValue(
           poseRef.current.offsetX,
           isNarrow ? 0 : place.offsetX - s * 1.2,
           lerpRate
         );
-        poseRef.current.offsetY = dampValue(poseRef.current.offsetY, place.offsetY, lerpRate);
+        poseRef.current.offsetY = dampValue(poseRef.current.offsetY, targetOffsetY, lerpRate);
 
-        mainGroup.rotation.x = poseRef.current.rotX + mouseRef.current.y * 0.1;
-        mainGroup.rotation.y = poseRef.current.rotY + sway + scrollSpin + mouseRef.current.x * 0.2;
+        mainGroup.rotation.x = poseRef.current.rotX + mouseRef.current.y * 0.08;
+        mainGroup.rotation.y = poseRef.current.rotY + sway + scrollSpin + mouseRef.current.x * 0.16;
         mainGroup.position.set(poseRef.current.offsetX, poseRef.current.offsetY, 0);
 
-        // Live engineering animations unique to each DRS Marine project!
-        if (marineRefs && !prefersReducedMotion) {
+        // Live engineering animations unique to each DRS Marine project & selected mode!
+        if (marineRefs) {
+          const mode = cfg.modelMode;
           if (cfg.geometry === 'craneBarge') {
-            marineRefs.vessel.position.y = Math.sin(elapsedTime * 0.9 * rotSpeed) * 0.08;
-            marineRefs.vessel.rotation.z = Math.sin(elapsedTime * 0.65 * rotSpeed) * 0.022;
-            marineRefs.vessel.rotation.x = Math.sin(elapsedTime * 0.55 * rotSpeed) * 0.015;
+            if (!prefersReducedMotion) {
+              marineRefs.vessel.position.y = Math.sin(elapsedTime * 0.9 * rotSpeed) * 0.08;
+              marineRefs.vessel.rotation.z = Math.sin(elapsedTime * 0.65 * rotSpeed) * 0.022;
+              marineRefs.vessel.rotation.x = Math.sin(elapsedTime * 0.55 * rotSpeed) * 0.015;
+            }
             if (marineRefs.craneTurret) {
-              marineRefs.craneTurret.rotation.y = Math.sin(elapsedTime * 0.45 * rotSpeed) * 0.55;
+              const targetTurretY =
+                mode === 'slew'
+                  ? Math.PI * 0.5
+                  : mode === 'hoist'
+                    ? 0.25
+                    : prefersReducedMotion
+                      ? 0
+                      : Math.sin(elapsedTime * 0.45 * rotSpeed) * 0.55;
+              marineRefs.craneTurret.rotation.y = dampValue(
+                marineRefs.craneTurret.rotation.y,
+                targetTurretY,
+                0.08
+              );
             }
             if (marineRefs.craneHookGroup) {
-              marineRefs.craneHookGroup.position.y = 1.92 + Math.sin(elapsedTime * 0.8 * rotSpeed) * 0.18;
-              marineRefs.craneHookGroup.rotation.z = Math.sin(elapsedTime * 0.65 * rotSpeed) * 0.05;
+              const targetHookY =
+                mode === 'hoist'
+                  ? 2.45 + (prefersReducedMotion ? 0 : Math.sin(elapsedTime * 1.1 * rotSpeed) * 0.14)
+                  : mode === 'slew'
+                    ? 1.72
+                    : 1.92 + (prefersReducedMotion ? 0 : Math.sin(elapsedTime * 0.8 * rotSpeed) * 0.18);
+              marineRefs.craneHookGroup.position.y = dampValue(
+                marineRefs.craneHookGroup.position.y,
+                targetHookY,
+                0.09
+              );
+              marineRefs.craneHookGroup.rotation.z = prefersReducedMotion
+                ? 0
+                : Math.sin(elapsedTime * 0.65 * rotSpeed) * (mode === 'hoist' ? 0.09 : 0.05);
             }
           } else if (cfg.geometry === 'jackup') {
             if (marineRefs.jackupDeck) {
-              // Smooth jacking elevation stroke along the 4 spud legs
-              marineRefs.jackupDeck.position.y = 1.3 + Math.sin(elapsedTime * 0.55 * rotSpeed) * 0.65;
+              const targetDeckY =
+                mode === 'elevated'
+                  ? 2.08
+                  : mode === 'floating'
+                    ? 0.56
+                    : mode === 'spudcans'
+                      ? 1.95
+                      : 1.3 + (prefersReducedMotion ? 0 : Math.sin(elapsedTime * 0.55 * rotSpeed) * 0.65);
+              marineRefs.jackupDeck.position.y = dampValue(
+                marineRefs.jackupDeck.position.y,
+                targetDeckY,
+                0.075
+              );
             }
           } else if (cfg.geometry === 'buoy') {
-            if (marineRefs.buoyBody) {
-              marineRefs.buoyBody.position.y = Math.sin(elapsedTime * 1.15 * rotSpeed) * 0.16;
-              marineRefs.buoyBody.rotation.z = Math.sin(elapsedTime * 0.85 * rotSpeed) * 0.09;
-              marineRefs.buoyBody.rotation.x = Math.cos(elapsedTime * 0.72 * rotSpeed) * 0.07;
+            if (marineRefs.buoyBody && !prefersReducedMotion) {
+              const amp = mode === 'storm' ? 2.1 : mode === 'calm' ? 0.35 : 1.0;
+              marineRefs.buoyBody.position.y = Math.sin(elapsedTime * 1.15 * rotSpeed * (mode === 'storm' ? 1.4 : 1)) * 0.15 * amp;
+              marineRefs.buoyBody.rotation.z = Math.sin(elapsedTime * 0.85 * rotSpeed * (mode === 'storm' ? 1.35 : 1)) * 0.09 * amp;
+              marineRefs.buoyBody.rotation.x = Math.cos(elapsedTime * 0.72 * rotSpeed * (mode === 'storm' ? 1.35 : 1)) * 0.07 * amp;
             }
           } else if (cfg.geometry === 'tug') {
-            marineRefs.vessel.position.y = Math.sin(elapsedTime * 1.1 * rotSpeed) * 0.1;
-            marineRefs.vessel.rotation.z = Math.sin(elapsedTime * 0.8 * rotSpeed) * 0.032;
-            marineRefs.vessel.rotation.x = Math.cos(elapsedTime * 0.65 * rotSpeed) * 0.025;
-            if (marineRefs.wakeRings) {
+            const aheadMult = mode === 'ahead' ? 1.85 : 1.0;
+            if (!prefersReducedMotion) {
+              marineRefs.vessel.position.y = Math.sin(elapsedTime * 1.1 * rotSpeed * aheadMult) * (mode === 'ahead' ? 0.14 : 0.1);
+              marineRefs.vessel.rotation.z = Math.sin(elapsedTime * 0.8 * rotSpeed * aheadMult) * 0.032;
+              marineRefs.vessel.rotation.x =
+                mode === 'ahead'
+                  ? -0.055 + Math.cos(elapsedTime * 0.8 * rotSpeed) * 0.018
+                  : Math.cos(elapsedTime * 0.65 * rotSpeed) * 0.025;
+            }
+            if (marineRefs.wakeRings && !prefersReducedMotion) {
               marineRefs.wakeRings.forEach((ring, i) => {
-                const phase = (elapsedTime * 0.55 * rotSpeed + i * 0.33) % 1;
-                ring.scale.setScalar(0.8 + phase * 1.15);
+                const phase = (elapsedTime * 0.55 * rotSpeed * aheadMult + i * 0.33) % 1;
+                ring.scale.setScalar(0.8 + phase * (mode === 'ahead' ? 1.65 : 1.15));
                 const mat = ring.material as THREE.MeshBasicMaterial;
-                mat.opacity = (1 - phase) * 0.45;
+                mat.opacity = (1 - phase) * (mode === 'ahead' ? 0.68 : 0.45);
               });
             }
           } else if (cfg.geometry === 'dockGate') {
             if (marineRefs.gateLeaf) {
-              marineRefs.gateLeaf.rotation.y = Math.sin(elapsedTime * 0.42 * rotSpeed) * 0.08;
+              const targetGateRot =
+                mode === 'closed'
+                  ? 0
+                  : mode === 'open'
+                    ? 0.92
+                    : mode === 'elevation'
+                      ? 0.08
+                      : prefersReducedMotion
+                        ? 0
+                        : Math.sin(elapsedTime * 0.42 * rotSpeed) * 0.08;
+              marineRefs.gateLeaf.rotation.y = dampValue(
+                marineRefs.gateLeaf.rotation.y,
+                targetGateRot,
+                0.08
+              );
             }
           }
         }
@@ -894,6 +1005,7 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ config }) => {
       data-scene-ready={sceneReady ? 'true' : 'false'}
       data-geometry={config.geometry}
       data-hull-view={config.hullView}
+      data-model-mode={config.modelMode}
       data-theme={config.theme}
       data-wireframe={config.wireframe ? 'on' : 'off'}
       data-speed={config.rotationSpeed.toFixed(1)}

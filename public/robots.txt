@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Major search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/aistudio/
+
+Sitemap: https://drsmarineconsultancy.in/sitemap.xml

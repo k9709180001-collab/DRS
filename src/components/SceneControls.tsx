@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { SceneConfig } from '../types';
 import {
   DEFAULT_SCENE_CONFIG,
@@ -24,19 +24,38 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
   onToggle,
   onClose
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const themeList = Object.values(THEME_PALETTES);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+      if (containerRef.current && target && !containerRef.current.contains(target)) {
+        onClose();
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+    };
+  }, [isOpen, onClose]);
+
   return (
-    <div className="fixed bottom-20 right-5 z-40 flex flex-col items-end">
+    <div ref={containerRef} className="fixed bottom-20 right-5 z-50 flex flex-col items-end">
       {isOpen && (
         <div
           id="scene-controls-panel"
           role="dialog"
           aria-label="DRS Marine 3D Simulator Controls"
-          className="mb-3 w-[calc(100vw-2.5rem)] max-w-[348px] glass-panel-heavy rounded-2xl p-5 animate-fadeIn border border-[#38BDF8]/35"
+          className="mb-3 w-[calc(100vw-2.5rem)] max-w-[348px] max-h-[calc(100vh-12rem)] flex flex-col glass-panel-heavy rounded-2xl animate-fadeIn border border-[#38BDF8]/35 overflow-hidden"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/12 pb-3 mb-4">
+          {/* Sticky Header so Close button is NEVER hidden */}
+          <div className="shrink-0 flex items-center justify-between border-b border-white/12 px-4 py-3 bg-[#04213D]/95">
             <div className="flex items-center gap-2 text-xs font-mono-tech font-semibold text-white">
               <SlidersHorizontal className="w-4 h-4 text-[#38BDF8]" />
               <span>Marine 3D Simulator</span>
@@ -45,13 +64,13 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close Marine 3D Simulator"
-              className="p-1.5 rounded-lg text-[#9CC5E3] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#9CC5E3] hover:text-white hover:bg-white/12 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="space-y-4 text-xs font-mono-tech">
+          <div className="overflow-y-auto px-4 py-3.5 space-y-3.5 text-xs font-mono-tech">
             {/* Project Simulation Switcher */}
             <div>
               <div className="text-[#7DD3FC] font-semibold mb-2">Project Simulation</div>
@@ -63,7 +82,7 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
                       key={g.type}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => onChange({ ...config, geometry: g.type })}
+                      onClick={() => onChange({ ...config, geometry: g.type, modelMode: g.type === 'hull' ? config.hullView : 'overview' })}
                       className={`px-2.5 py-2 rounded-lg border text-left transition-all cursor-pointer ${
                         active
                           ? 'bg-[#F97316] border-[#F97316] text-white font-semibold shadow-sm'
@@ -98,7 +117,7 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => onChange({ ...config, theme: t.id })}
-                      className={`${spanClass} px-2.5 py-2 rounded-lg border text-left flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
+                      className={`${spanClass} px-2.5 py-1.5 rounded-lg border text-left flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
                         active
                           ? 'bg-[#0284C7] border-[#38BDF8] text-white font-semibold'
                           : 'bg-[#04213D]/78 border-[#7DD3FC]/20 text-[#D8EEFF] hover:border-[#38BDF8]'
@@ -122,7 +141,7 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
             </div>
 
             {/* Wireframe Mesh Toggle */}
-            <div className="pt-3 flex items-center justify-between border-t border-white/12">
+            <div className="pt-2.5 flex items-center justify-between border-t border-white/12">
               <span className="text-[#D8EEFF] font-semibold">Blueprint Wireframe</span>
               <button
                 type="button"

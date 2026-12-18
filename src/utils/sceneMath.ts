@@ -24,7 +24,82 @@ export const DEFAULT_SCENE_CONFIG: SceneConfig = {
   rotationSpeed: 1,
   mouseParallax: true,
   bloomEffect: true,
-  hullView: 'free'
+  hullView: 'free',
+  modelMode: 'overview'
+};
+
+export interface ModelControlOption {
+  id: string;
+  label: string;
+}
+
+export interface ModelControlSpec {
+  label: string;
+  ariaLabel: string;
+  options: readonly ModelControlOption[];
+}
+
+export const MODEL_CONTROLS: Record<GeometryType, ModelControlSpec> = {
+  craneBarge: {
+    label: 'Crane mode:',
+    ariaLabel: 'Crane barge engineering controls',
+    options: [
+      { id: 'overview', label: '3D' },
+      { id: 'slew', label: 'Slew 90°' },
+      { id: 'hoist', label: 'Hoist Lift' },
+      { id: 'plan', label: 'Deck Plan' }
+    ]
+  },
+  hull: {
+    label: 'Turn the hull:',
+    ariaLabel: 'Ship hull camera view',
+    options: [
+      { id: 'free', label: '3D' },
+      { id: 'profile', label: 'Profile' },
+      { id: 'plan', label: 'Plan' },
+      { id: 'body', label: 'Body plan' }
+    ]
+  },
+  jackup: {
+    label: 'Jack-up mode:',
+    ariaLabel: 'Jack-up barge engineering controls',
+    options: [
+      { id: 'overview', label: '3D' },
+      { id: 'elevated', label: 'Elevated' },
+      { id: 'floating', label: 'Floating' },
+      { id: 'spudcans', label: 'Spudcans' }
+    ]
+  },
+  buoy: {
+    label: 'Buoy analysis:',
+    ariaLabel: 'Mooring buoy analysis controls',
+    options: [
+      { id: 'overview', label: '3D' },
+      { id: 'topFea', label: 'Top FEA' },
+      { id: 'calm', label: 'Calm Sea' },
+      { id: 'storm', label: 'Storm Load' }
+    ]
+  },
+  tug: {
+    label: 'Tug view:',
+    ariaLabel: 'Harbour tug view controls',
+    options: [
+      { id: 'overview', label: '3D' },
+      { id: 'profile', label: 'Profile' },
+      { id: 'ahead', label: 'Full Ahead' },
+      { id: 'plan', label: 'Top GA' }
+    ]
+  },
+  dockGate: {
+    label: 'Gate operation:',
+    ariaLabel: 'Dock gate operation controls',
+    options: [
+      { id: 'overview', label: '3D' },
+      { id: 'closed', label: 'Closed' },
+      { id: 'open', label: 'Swing Open' },
+      { id: 'elevation', label: 'Elevation' }
+    ]
+  }
 };
 
 export const GEOMETRY_OPTIONS: readonly GeometryOption[] = [

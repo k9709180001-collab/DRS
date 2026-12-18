@@ -1,6 +1,6 @@
 {
   "name": "DRS Marine",
-  "description": "High-end 3D WebGL and Awwwards-style digital agency platform with interactive Three.js scenes, GSAP animations, and glassmorphic UI.",
+  "description": "Ship design, naval architecture and marine consultancy platform for DRS Marine Consultancy, Mumbai — interactive 3D vessel simulations, services, engineering reports, portfolio and SEO-ready marine FAQs.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
